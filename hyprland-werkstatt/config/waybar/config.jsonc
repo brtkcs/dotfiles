@@ -1,0 +1,197 @@
+{
+    // ╔══════════════════════════════════════════════╗
+    // ║  hyprland-werkstatt · Waybar config          ║
+    // ╚══════════════════════════════════════════════╝
+
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "spacing": 0,
+    "margin-top": 4,
+    "margin-left": 8,
+    "margin-right": 8,
+
+    // ── Modul elrendezés ─────────────────────────────
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "custom/updates",
+        "tray",
+        "custom/separator",
+        "pulseaudio",
+        "custom/separator",
+        "group/network",
+        "custom/separator",
+        "battery",
+        "custom/separator",
+        "custom/power"
+    ],
+
+    // ── Frissítés indikátor ──────────────────────────
+    "custom/updates": {
+        "format": "{}",
+        "return-type": "json",
+        "interval": 86400,
+        "exec": "~/.files/hyprland-werkstatt/config/hypr/scripts/update-check.sh",
+        "on-click": "blackbox-terminal -c 'doas dnf upgrade && flatpak update; echo Kész; read'",
+        "tooltip": true
+    },
+
+    // ── Workspaces (asztal indikátor) ────────────────
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "󰲠",
+            "2": "󰲢",
+            "3": "󰲤",
+            "4": "󰲦",
+            "5": "󰲨",
+            "6": "󰲪",
+            "7": "󰲬",
+            "8": "󰲮",
+            "9": "󰲰",
+            "10": "󰿬",
+            "active": "󰮯",
+            "default": "󰊠"
+        },
+        "on-click": "activate",
+        "sort-by-number": true,
+        "all-outputs": true
+    },
+
+    // ── Aktív ablak címe ─────────────────────────────
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 48,
+        "separate-outputs": true
+    },
+
+    // ── Óra + Naptár ────────────────────────────────
+    "clock": {
+        "locale": "de_DE.UTF-8",
+        "format": "  {:%H:%M  ·  %a, %d. %b.}",
+        "tooltip-format": "<tt><span font='14'>{calendar}</span></tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "left",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#a8c830'><b>{}</b></span>",
+                "days": "<span color='#f5f5f5'>{}</span>",
+                "weeks": "<span color='#555555'><i>{}</i></span>",
+                "weekdays": "<span color='#a8c830'><b>{}</b></span>",
+                "today": "<span color='#0a0a0a' background='#a8c830'><b> {} </b></span>"
+            }
+        },
+        "on-click": "gnome-calendar",
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    // ── Hangerő ──────────────────────────────────────
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  mute",
+        "format-icons": {
+            "headphone": "󰋋",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 2,
+        "tooltip-format": "{desc} · {volume}%"
+    },
+
+    // ── Hálózat csoport (WiFi + LAN + VPN + Bluetooth) ──
+    "group/network": {
+        "orientation": "horizontal",
+        "modules": [
+            "network#wifi",
+            "network#lan",
+            "custom/vpn",
+            "bluetooth"
+        ]
+    },
+
+    "network#wifi": {
+        "interface": "wl*",
+        "format-wifi": "󰤨 {essid} {signalStrength}%",
+        "format-disconnected": "",
+        "tooltip-format-wifi": "{essid} · {signalStrength}%\n{frequency}GHz\n {bandwidthUpBits}  {bandwidthDownBits}\nIP: {ipaddr}",
+        "on-click": "nm-connection-editor"
+    },
+
+    "network#lan": {
+        "interface": "en*",
+        "format-ethernet": "󰈀 {ipaddr}",
+        "format-linked": "󰈀 {ifname}",
+        "format-disconnected": "",
+        "tooltip-format-ethernet": "{ifname}\n {bandwidthUpBits}  {bandwidthDownBits}\nIP: {ipaddr}",
+        "on-click": "nm-connection-editor"
+    },
+
+    "custom/vpn": {
+        "format": "{}",
+        "interval": 5,
+        "exec": "if netbird status 2>/dev/null | grep -q 'Management: Connected'; then echo '{\"text\":\"󰌾\",\"tooltip\":\"'\"$(netbird status 2>/dev/null | grep -E 'IP:|Peers:|Management:' | tr '\\n' ' ')\"'\"}'; else echo ''; fi",
+        "return-type": "json",
+        "exec-if": "true",
+        "on-click": "nm-connection-editor"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂱 {device_alias}",
+        "format-disabled": "",
+        "format-off": "",
+        "tooltip-format": "{controller_alias}\n{num_connections} csatlakozva",
+        "tooltip-format-connected": "{controller_alias}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "  {device_alias}",
+        "tooltip-format-enumerate-connected-battery": "  {device_alias} {device_battery_percentage}%",
+        "on-click": "blueman-manager"
+    },
+
+    // ── Akkumulátor ──────────────────────────────────
+    "battery": {
+        "interval": 30,
+        "states": {
+            "full": 100,
+            "good": 80,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "format-plugged": "󰚥  {capacity}%",
+        "format-full": "󰁹  teli",
+        "format-icons": ["󰂎", "󰁻", "󰁽", "󰁿", "󰂁", "󰁹"],
+        "tooltip-format": "{timeTo}\n{power:.1f}W"
+    },
+
+    // ── System tray ──────────────────────────────────
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    // ── Elválasztó ───────────────────────────────────
+    "custom/separator": {
+        "format": "·",
+        "tooltip": false
+    },
+
+    // ── Kikapcsolás gomb ─────────────────────────────
+    "custom/power": {
+        "format": "⏻",
+        "tooltip-format": "Power menu",
+        "on-click": "~/.config/rofi/power-menu.sh"
+    }
+}

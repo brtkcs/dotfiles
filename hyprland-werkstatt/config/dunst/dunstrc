@@ -1,0 +1,74 @@
+# ╔══════════════════════════════════════════════╗
+# ║  hyprland-werkstatt · dunstrc                ║
+# ║  Werkstatt Design System — Értesítések       ║
+# ╚══════════════════════════════════════════════╝
+
+[global]
+    # ── Megjelenés ────────────────────────────────────
+    monitor = 0
+    follow = mouse
+    width = 360
+    height = (0, 300)
+    origin = top-right
+    offset = 12x48          # Waybar alatt jelenik meg
+    notification_limit = 4
+
+    # ── Téma ──────────────────────────────────────────
+    font = Mononoki Nerd Font 11
+    frame_width = 2
+    frame_color = "#a8c830"
+    corner_radius = 8
+    separator_color = frame
+    separator_height = 2
+    padding = 12
+    horizontal_padding = 16
+    text_icon_padding = 12
+    gap_size = 4
+
+    # ── Viselkedés ────────────────────────────────────
+    sort = yes
+    idle_threshold = 120
+    show_age_threshold = 30
+    indicate_hidden = yes
+    word_wrap = yes
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    show_indicators = yes
+
+    # ── Ikonok ────────────────────────────────────────
+    icon_position = left
+    min_icon_size = 24
+    max_icon_size = 48
+    icon_theme = "Adwaita"
+    enable_recursive_icon_lookup = true
+
+    # ── Kattintás ─────────────────────────────────────
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+    # ── Előzmények ────────────────────────────────────
+    history_length = 20
+    sticky_history = yes
+
+[urgency_low]
+    background = "#1a1a1a"
+    foreground = "#888888"
+    frame_color = "#333333"
+    timeout = 5
+    highlight = "#a8c830"
+
+[urgency_normal]
+    background = "#1a1a1a"
+    foreground = "#f5f5f5"
+    frame_color = "#a8c830"
+    timeout = 8
+    highlight = "#a8c830"
+
+[urgency_critical]
+    background = "#1a1a1a"
+    foreground = "#f5f5f5"
+    frame_color = "#ff6b4a"
+    timeout = 0
+    highlight = "#ff6b4a"

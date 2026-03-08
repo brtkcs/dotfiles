@@ -1,0 +1,112 @@
+/* ╔══════════════════════════════════════════════╗
+ * ║  hyprland-werkstatt · rofi config            ║
+ * ║  Werkstatt Design System — Dark olive accent ║
+ * ╚══════════════════════════════════════════════╝ */
+
+configuration {
+    modi: "drun,run,filebrowser";
+    show-icons: true;
+    icon-theme: "Adwaita";
+    font: "Mononoki Nerd Font 12";
+    display-drun: "  apps";
+    display-run: "  run";
+    display-filebrowser: "  files";
+    drun-display-format: "{name}";
+    drun-match-fields: "name,generic,exec";
+    drun-show-actions: false;
+    disable-history: false;
+    sorting-method: "fzf";
+    matching: "fuzzy";
+}
+
+* {
+    bg:          #0a0a0aee;
+    surface:     #1a1a1a;
+    surface2:    #252525;
+    olive:       #a8c830;
+    olive-dark:  #848B23;
+    rust:        #ff6b4a;
+    purple:      #8b5cf6;
+    beige:       #f5f1e8;
+    text:        #f5f5f5;
+    textdim:     #888888;
+    border-col:  #333333;
+    none:        transparent;
+}
+
+window {
+    width:            520px;
+    background-color: @bg;
+    border:           2px solid;
+    border-color:     @olive-dark;
+    border-radius:    8px;
+    padding:          16px;
+}
+
+mainbox {
+    background-color: @none;
+    spacing:          12px;
+}
+
+inputbar {
+    background-color: @surface;
+    border-radius:    6px;
+    padding:          10px 14px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    background-color: @none;
+    text-color:       @olive-dark;
+}
+
+entry {
+    background-color: @none;
+    text-color:       @text;
+    placeholder:      "keresés...";
+    placeholder-color: @textdim;
+}
+
+listview {
+    background-color: @none;
+    columns:          1;
+    lines:            8;
+    fixed-height:     true;
+    spacing:          2px;
+}
+
+element {
+    background-color: @none;
+    text-color:       @text;
+    padding:          8px 12px;
+    border-radius:    6px;
+    spacing:          10px;
+}
+
+element selected.normal {
+    background-color: @surface2;
+    text-color:       @olive;
+}
+
+element-icon {
+    size:             22px;
+    background-color: @none;
+}
+
+element-text {
+    background-color: @none;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}
+
+message {
+    background-color: @surface;
+    border-radius:    6px;
+    padding:          8px;
+}
+
+textbox {
+    background-color: @none;
+    text-color:       @textdim;
+}

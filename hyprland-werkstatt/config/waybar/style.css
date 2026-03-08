@@ -1,0 +1,223 @@
+/* ╔══════════════════════════════════════════════╗
+ * ║  hyprland-werkstatt · Waybar CSS             ║
+ * ║  Werkstatt Design System — Dark mode         ║
+ * ║  Font: Mononoki Nerd Font                    ║
+ * ╚══════════════════════════════════════════════╝ */
+
+/* ── Werkstatt változók ───────────────────────────── */
+@define-color olive     #a8c830;
+@define-color rust      #ff6b4a;
+@define-color purple    #8b5cf6;
+@define-color beige     #f5f1e8;
+
+@define-color bg        #0a0a0a;
+@define-color surface   #1a1a1a;
+@define-color surface2  #252525;
+@define-color text      #f5f5f5;
+@define-color textdim   #888888;
+@define-color border    #333333;
+
+/* ── Alap ─────────────────────────────────────────── */
+* {
+    font-family: "Mononoki Nerd Font", "IBM Plex Mono", monospace;
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: alpha(@bg, 0.88);
+    color: @text;
+    border-radius: 8px;
+    border: 1px solid @border;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+tooltip {
+    background: @surface;
+    border: 1px solid @olive;
+    border-radius: 8px;
+    color: @text;
+}
+
+tooltip label {
+    color: @text;
+    font-family: "Mononoki Nerd Font", monospace;
+    font-size: 15px;
+    min-width: 320px;
+    padding: 12px 16px;
+}
+
+/* ── Modulok általános ────────────────────────────── */
+#workspaces,
+#window,
+#clock,
+#pulseaudio,
+#network,
+#battery,
+#tray,
+#custom-power,
+#custom-separator {
+    padding: 0 10px;
+    margin: 4px 2px;
+}
+
+/* ── Workspaces ───────────────────────────────────── */
+#workspaces {
+    background: @surface;
+    border-radius: 6px;
+    padding: 0 4px;
+    margin-left: 4px;
+}
+
+#workspaces button {
+    color: @textdim;
+    padding: 0 6px;
+    margin: 3px 1px;
+    border-radius: 4px;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    color: @text;
+    background: @surface2;
+}
+
+#workspaces button.active {
+    color: @bg;
+    background: @olive;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    color: @bg;
+    background: @rust;
+}
+
+/* ── Ablak cím ────────────────────────────────────── */
+#window {
+    color: @textdim;
+    font-size: 11px;
+    font-style: italic;
+}
+
+/* ── Óra (központi elem) ──────────────────────────── */
+#clock {
+    color: @text;
+    font-weight: 600;
+    font-size: 12px;
+    background: @surface;
+    border-radius: 6px;
+    padding: 0 16px;
+}
+
+/* ── Hangerő ──────────────────────────────────────── */
+#pulseaudio {
+    color: @beige;
+    transition: all 0.2s ease;
+}
+
+#pulseaudio:hover {
+    color: @olive;
+}
+
+#pulseaudio.muted {
+    color: @textdim;
+}
+
+/* ── Hálózat ──────────────────────────────────────── */
+#network {
+    color: @olive;
+}
+
+#network.disconnected {
+    color: @rust;
+}
+
+#network.linked {
+    color: @purple;
+}
+
+/* ── VPN jelző ────────────────────────────────────── */
+#custom-vpn {
+    color: @olive;
+    padding: 0 4px;
+    font-size: 11px;
+}
+
+/* ── Bluetooth ────────────────────────────────────── */
+#bluetooth {
+    color: @olive;
+    padding: 0 4px;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: @textdim;
+}
+
+#bluetooth.connected {
+    color: @olive;
+}
+
+/* ── Akkumulátor ──────────────────────────────────── */
+#battery {
+    color: @olive;
+    transition: all 0.3s ease;
+}
+
+#battery.charging {
+    color: @olive;
+}
+
+#battery.warning:not(.charging) {
+    color: @rust;
+}
+
+#battery.critical:not(.charging) {
+    color: @rust;
+    animation: blink 1s linear infinite;
+}
+
+@keyframes blink {
+    to { color: @bg; }
+}
+
+/* ── Tray ─────────────────────────────────────────── */
+#tray {
+    background: @surface;
+    border-radius: 6px;
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* ── Elválasztó ───────────────────────────────────── */
+#custom-separator {
+    color: @border;
+    padding: 0 4px;
+    font-size: 14px;
+}
+
+/* ── Power gomb ───────────────────────────────────── */
+#custom-power {
+    color: @textdim;
+    padding: 0 10px;
+    margin-right: 4px;
+    transition: all 0.2s ease;
+}
+
+#custom-power:hover {
+    color: @rust;
+}

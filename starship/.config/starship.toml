@@ -1,0 +1,430 @@
+# ══════════════════════════════════════════════════════════════════════
+# Starship prompt konfiguráció – Werkstatt paletta
+# ══════════════════════════════════════════════════════════════════════
+# Fájl helye:  ~/.config/starship.toml
+# Dotfiles:    ~/.files/starship.toml → symlink
+#
+# Színek – Werkstatt dark mode paletta:
+#   olive:   #a8c830  (fő akcentus)
+#   rust:    #ff6b4a  (figyelmeztetés, hiba)
+#   purple:  #8b5cf6  (info, SSH)
+#   beige:   #f5f1e8  (szöveg)
+#   muted:   #585048  (halvány elemek)
+# ══════════════════════════════════════════════════════════════════════
+
+# ── Általános ─────────────────────────────────────────────────────────
+add_newline = false
+command_timeout = 1000
+palette = "werkstatt"
+
+# ── Prompt formátum ───────────────────────────────────────────────────
+# Két sor: infó fent, prompt karakter lent.
+# Alsó sor: sudo/jobs/shlvl jelzők → prompt karakter
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$git_state\
+$git_metrics\
+$golang\
+$rust\
+$package\
+$mise\
+$docker_context\
+$status\
+$memory_usage\
+$battery\
+$line_break\
+$sudo\
+$jobs\
+$shlvl\
+$character"""
+
+right_format = """$cmd_duration"""
+
+# ── Character ─────────────────────────────────────────────────────────
+[character]
+success_symbol = "[❯](bold olive)"
+error_symbol = "[❯](bold rust)"
+
+# ── Directory ─────────────────────────────────────────────────────────
+[directory]
+style = "bold beige"
+truncation_length = 3
+truncate_to_repo = true
+truncation_symbol = "…/"
+
+# ── Git branch ────────────────────────────────────────────────────────
+[git_branch]
+symbol = " "
+style = "bold olive"
+format = "[$symbol$branch]($style) "
+
+# ── Git status ────────────────────────────────────────────────────────
+[git_status]
+style = "rust"
+format = "[$all_status$ahead_behind]($style) "
+conflicted = "✘"
+modified = "~"
+untracked = "?"
+staged = "+"
+deleted = "-"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇡${ahead_count}⇣${behind_count}"
+
+# ── Go ────────────────────────────────────────────────────────────────
+[golang]
+symbol = " "
+style = "purple"
+format = "[$symbol$version]($style) "
+detect_files = ["go.mod", "go.sum"]
+detect_extensions = ["go"]
+
+# ── Rust ──────────────────────────────────────────────────────────────
+[rust]
+symbol = " "
+style = "rust"
+format = "[$symbol$version]($style) "
+detect_files = ["Cargo.toml", "Cargo.lock"]
+detect_extensions = ["rs"]
+
+# ── Username ──────────────────────────────────────────────────────────
+# SSH-n: user@host lila háttérrel – azonnal látod hogy remote
+[username]
+show_always = false
+style_user = "bold beige bg:purple"
+style_root = "bold beige bg:rust"
+format = "[ $user]($style)"
+
+# ── Hostname ──────────────────────────────────────────────────────────
+# SSH-n: lila háttér folytatódik a hostname-nál
+[hostname]
+ssh_only = true
+style = "bold beige bg:purple"
+format = "[@$hostname ]($style) "
+
+# ── Command duration ──────────────────────────────────────────────────
+# Jobb szélen, halványan.
+[cmd_duration]
+min_time = 2_000
+style = "muted"
+format = "[ $duration]($style)"
+show_milliseconds = false
+
+# ── Status (exit code) ───────────────────────────────────────────────
+# Csak hiba esetén jelenik meg (nem-nulla exit code).
+[status]
+disabled = false
+style = "rust"
+format = "[$status ]($style)"
+
+# ── Sudo ──────────────────────────────────────────────────────────────
+# Aktív sudo session jelzése – tudod hogy emelt jogokkal futsz.
+[sudo]
+disabled = false
+symbol = "⚡"
+style = "bold rust"
+format = "[$symbol]($style)"
+
+# ── Jobs ──────────────────────────────────────────────────────────────
+# Háttérfolyamatok száma (ctrl+z után ne felejtsd el).
+[jobs]
+style = "muted"
+symbol = "✦"
+format = "[$symbol$number]($style) "
+
+# ── Shell level ───────────────────────────────────────────────────────
+# Nested shell mélység – 2+ szinttől jelzi.
+[shlvl]
+disabled = false
+threshold = 2
+symbol = "↕"
+style = "muted"
+format = "[$symbol$shlvl]($style) "
+
+# ── OS ────────────────────────────────────────────────────────────────
+[os]
+disabled = true
+
+# ── Battery ───────────────────────────────────────────────────────────
+# Csak 50% alatt jelenik meg – figyelmeztetés hogy töltsd.
+[battery]
+format = "[$symbol$percentage]($style) "
+
+[[battery.display]]
+threshold = 20
+style = "bold rust"
+
+[[battery.display]]
+threshold = 50
+style = "muted"
+
+# ── Memory usage ──────────────────────────────────────────────────────
+# RAM használat – csak 75%+ felett jelenik meg.
+[memory_usage]
+disabled = false
+threshold = 75
+symbol = "󰍛 "
+style = "muted"
+format = "[$symbol$ram_pct]($style) "
+
+# ── Git state ─────────────────────────────────────────────────────────
+# Rebase, merge, cherry-pick, bisect állapot jelzése.
+[git_state]
+style = "bold rust"
+format = "[$state( $progress_current/$progress_total)]($style) "
+rebase = "REBASE"
+merge = "MERGE"
+revert = "REVERT"
+cherry_pick = "CHERRY"
+bisect = "BISECT"
+
+# ── Git metrics ───────────────────────────────────────────────────────
+# Added/deleted sorok száma – git diff összefoglaló.
+[git_metrics]
+disabled = false
+added_style = "olive"
+deleted_style = "rust"
+format = "([+$added]($added_style) )([-$deleted]($deleted_style) )"
+
+# ── Package ──────────────────────────────────────────────────────────
+# Csomag verzió (package.json, Cargo.toml, go.mod, stb.)
+[package]
+style = "muted"
+format = "[$symbol$version]($style) "
+
+# ── Docker context ───────────────────────────────────────────────────
+[docker_context]
+symbol = " "
+style = "purple"
+format = "[$symbol$context]($style) "
+only_with_files = true
+
+# ── Kikapcsolt modulok ────────────────────────────────────────────────
+# Nyelvek
+[python]
+disabled = true
+
+[nodejs]
+disabled = true
+
+[lua]
+disabled = true
+
+[java]
+disabled = true
+
+[dotnet]
+disabled = true
+
+[ruby]
+disabled = true
+
+[php]
+disabled = true
+
+[perl]
+disabled = true
+
+[swift]
+disabled = true
+
+[kotlin]
+disabled = true
+
+[scala]
+disabled = true
+
+[dart]
+disabled = true
+
+[deno]
+disabled = true
+
+[bun]
+disabled = true
+
+[elixir]
+disabled = true
+
+[elm]
+disabled = true
+
+[erlang]
+disabled = true
+
+[haskell]
+disabled = true
+
+[julia]
+disabled = true
+
+[nim]
+disabled = true
+
+[ocaml]
+disabled = true
+
+[purescript]
+disabled = true
+
+[rlang]
+disabled = true
+
+[crystal]
+disabled = true
+
+[fennel]
+disabled = true
+
+[gleam]
+disabled = true
+
+[haxe]
+disabled = true
+
+[mojo]
+disabled = true
+
+[odin]
+disabled = true
+
+[raku]
+disabled = true
+
+[red]
+disabled = true
+
+[solidity]
+disabled = true
+
+[typst]
+disabled = true
+
+[vlang]
+disabled = true
+
+[zig]
+disabled = true
+
+[c]
+disabled = true
+
+[cpp]
+disabled = true
+
+[cobol]
+disabled = true
+
+[fortran]
+disabled = true
+
+# Build / package tools
+[buf]
+disabled = true
+
+[cmake]
+disabled = true
+
+[gradle]
+disabled = true
+
+[meson]
+disabled = true
+
+[pixi]
+disabled = true
+
+[xmake]
+disabled = true
+
+# Cloud / infra
+[aws]
+disabled = true
+
+[azure]
+disabled = true
+
+[gcloud]
+disabled = true
+
+[kubernetes]
+disabled = true
+
+[openstack]
+disabled = true
+
+[pulumi]
+disabled = true
+
+[terraform]
+disabled = true
+
+[vagrant]
+disabled = true
+
+[helm]
+disabled = true
+
+# Egyéb
+[conda]
+disabled = true
+
+[direnv]
+disabled = true
+
+[guix_shell]
+disabled = true
+
+[nix_shell]
+disabled = true
+
+[spack]
+disabled = true
+
+[singularity]
+disabled = true
+
+[container]
+disabled = true
+
+[vcsh]
+disabled = true
+
+[fossil_branch]
+disabled = true
+
+[hg_branch]
+disabled = true
+
+[pijul_channel]
+disabled = true
+
+[nats]
+disabled = true
+
+[opa]
+disabled = true
+
+[quarto]
+disabled = true
+
+# ── Mise ──────────────────────────────────────────────────────────────
+# Aktív mise tool verziók megjelenítése.
+[mise]
+style = "purple"
+format = "[$symbol$version]($style) "
+
+[daml]
+disabled = true
+
+# ── Paletta ───────────────────────────────────────────────────────────
+[palettes.werkstatt]
+olive = "#a8c830"
+rust = "#ff6b4a"
+purple = "#8b5cf6"
+beige = "#f5f1e8"
+muted = "#585048"
